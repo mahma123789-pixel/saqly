@@ -1,0 +1,142 @@
+/* 3D brand entry and strong two-way auth-card flip */
+.auth-brand{gap:12px}
+.three-logo{position:relative;display:inline-grid;place-items:center;width:58px;height:58px;flex:0 0 auto;perspective:700px;filter:drop-shadow(0 7px 12px #6746ce38)}
+.three-logo canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.three-logo-fallback{width:78%;height:78%;display:grid;place-items:center;border-radius:24%;background:linear-gradient(145deg,#8b6bed,#5633bd);color:#fff;font:800 34px/1 'Plus Jakarta Sans',sans-serif;box-shadow:inset 0 2px 8px #ffffff70,0 5px 12px #35216e40;transform:rotateX(12deg) rotateY(-15deg)}
+.three-logo[data-webgl-unavailable="true"] canvas{display:none}
+.splash-logo{animation:logo3dEnter .9s cubic-bezier(.16,1,.3,1) both}
+.auth-brand>span:last-child{font:800 21px 'Plus Jakarta Sans';letter-spacing:-.8px;color:#29233f}
+@keyframes logo3dEnter{0%{opacity:0;transform:translateY(15px) rotateY(-65deg) scale(.7);filter:blur(5px)}65%{opacity:1;transform:translateY(-2px) rotateY(12deg) scale(1.08);filter:blur(0)}100%{opacity:1;transform:translateY(0) rotateY(0) scale(1)}}
+.auth-card:not(.is-flipping) .auth-form-side,.auth-card:not(.is-flipping) .auth-image-side{animation:none;transform:none}
+@media(min-width:721px){
+ .auth-card{grid-template-columns:1fr 1fr;transform-style:preserve-3d}
+ .auth-form-side{grid-column:1;grid-row:1;transform-origin:right center}
+ .auth-image-side{grid-column:2;grid-row:1;transform-origin:left center}
+ .auth-card.is-register .auth-form-side{grid-column:2;transform-origin:left center}
+ .auth-card.is-register .auth-image-side{grid-column:1;transform-origin:right center}
+ .auth-card.is-flipping.is-register .auth-form-side{animation:flipFormRight .92s cubic-bezier(.16,1,.3,1) both}
+ .auth-card.is-flipping.is-register .auth-image-side{animation:flipImageLeft .92s cubic-bezier(.16,1,.3,1) both}
+ .auth-card.is-flipping.is-login .auth-form-side{animation:flipFormLeft .92s cubic-bezier(.16,1,.3,1) both}
+ .auth-card.is-flipping.is-login .auth-image-side{animation:flipImageRight .92s cubic-bezier(.16,1,.3,1) both}
+}
+@keyframes flipFormRight{0%{opacity:.35;transform:perspective(1100px) translateX(-60px) rotateY(-82deg) scale(.92)}48%{opacity:1;transform:perspective(1100px) translateX(12px) rotateY(13deg) scale(1.015)}100%{opacity:1;transform:perspective(1100px) translateX(0) rotateY(0) scale(1)}}
+@keyframes flipImageLeft{0%{opacity:.35;transform:perspective(1100px) translateX(60px) rotateY(82deg) scale(.92);filter:brightness(.65)}48%{opacity:1;transform:perspective(1100px) translateX(-12px) rotateY(-13deg) scale(1.015);filter:brightness(1.08)}100%{opacity:1;transform:perspective(1100px) translateX(0) rotateY(0) scale(1);filter:brightness(1)}}
+@keyframes flipFormLeft{0%{opacity:.35;transform:perspective(1100px) translateX(60px) rotateY(82deg) scale(.92)}48%{opacity:1;transform:perspective(1100px) translateX(-12px) rotateY(-13deg) scale(1.015)}100%{opacity:1;transform:perspective(1100px) translateX(0) rotateY(0) scale(1)}}
+@keyframes flipImageRight{0%{opacity:.35;transform:perspective(1100px) translateX(-60px) rotateY(-82deg) scale(.92);filter:brightness(.65)}48%{opacity:1;transform:perspective(1100px) translateX(12px) rotateY(13deg) scale(1.015);filter:brightness(1.08)}100%{opacity:1;transform:perspective(1100px) translateX(0) rotateY(0) scale(1);filter:brightness(1)}}
+@media(max-width:720px){
+ .auth-card.is-login .auth-image-side{grid-row:1}
+ .auth-card.is-login .auth-form-side{grid-row:2}
+ .auth-card.is-register .auth-form-side{grid-row:1}
+ .auth-card.is-register .auth-image-side{grid-row:2}
+ .three-logo{width:50px;height:50px}
+ .three-logo-fallback{font-size:29px}
+ .auth-brand{margin-bottom:19px}
+ .auth-card.is-flipping .auth-form-side{animation:mobileAuthFlip .75s cubic-bezier(.16,1,.3,1) both}
+ .auth-card.is-flipping .auth-image-side{animation:mobileImageFlip .75s cubic-bezier(.16,1,.3,1) both}
+}
+@keyframes mobileAuthFlip{0%{opacity:.4;transform:perspective(850px) rotateX(-48deg) translateY(24px) scale(.95)}55%{opacity:1;transform:perspective(850px) rotateX(8deg) translateY(-4px) scale(1.015)}100%{opacity:1;transform:perspective(850px) rotateX(0) translateY(0) scale(1)}}
+@keyframes mobileImageFlip{0%{opacity:.4;transform:perspective(850px) rotateX(48deg) translateY(-24px) scale(.95)}55%{opacity:1;transform:perspective(850px) rotateX(-8deg) translateY(4px) scale(1.015)}100%{opacity:1;transform:perspective(850px) rotateX(0) translateY(0) scale(1)}}
+
+/* Admin moderation editor: ownership is intentionally not editable here. */
+.admin-post-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.moderation-stamp{color:#7a6db5!important}
+.moderation-backdrop{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#19132fb3;backdrop-filter:blur(7px)}
+.moderation-dialog{position:relative;width:min(100%,620px);max-height:min(90vh,850px);overflow:auto;padding:30px;border-radius:18px;background:#fff;box-shadow:0 26px 90px #120a293d;animation:moderationDialogIn .32s cubic-bezier(.16,1,.3,1) both}
+.moderation-dialog h2{margin:0;font:800 25px 'Plus Jakarta Sans';color:#292440}
+.moderation-owner{margin:8px 0 22px;color:#817b91;font-size:11px}
+.moderation-close{position:absolute;top:15px;right:17px;border:0;background:#f3f1f8;color:#6f6882;border-radius:50%;width:32px;height:32px;font-size:21px}
+.moderation-form{display:grid;gap:14px}
+.moderation-form .field-label input,.moderation-form .field-label textarea,.moderation-form .field-label select{background:#faf9fc}
+.moderation-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:5px}
+@keyframes moderationDialogIn{from{opacity:0;transform:translateY(15px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){.admin-post-actions{width:100%;padding-left:62px}.moderation-dialog{padding:24px 18px}.moderation-form .form-row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.splash-logo,.auth-card.is-flipping .auth-form-side,.auth-card.is-flipping .auth-image-side,.moderation-dialog{animation:none!important}.three-logo canvas{transition:none}}
+
+/* One consistent animated 3D mark throughout the authenticated app. */
+.site-brand-logo{width:39px;height:39px;filter:drop-shadow(0 4px 7px #5236a434)}
+.footer .site-brand-logo{width:31px;height:31px}
+.three-logo-fallback-shell.site-brand-logo{width:39px;height:39px}
+.footer .three-logo-fallback-shell.site-brand-logo{width:31px;height:31px}
+.site-brand-logo .three-logo-fallback{font-size:24px}
+.footer .site-brand-logo .three-logo-fallback{font-size:19px}
+
+/* First-visit hook before the login/register form. */
+.intro-splash{min-height:100vh;min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;padding:40px 22px 58px;background:radial-gradient(ellipse at 50% 43%,#342765 0,#211941 48%,#17132c 100%);color:#fff}
+.intro-splash::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.26;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse at center,#000,transparent 72%)}
+.intro-splash-glow{position:absolute;z-index:-1;width:360px;height:360px;border-radius:50%;filter:blur(100px);pointer-events:none}
+.intro-glow-one{top:-150px;left:-90px;background:#6849e8aa}
+.intro-glow-two{right:-120px;bottom:-160px;background:#316ddc88}
+.intro-splash-content{width:min(100%,760px);display:flex;flex-direction:column;align-items:center;text-align:center;animation:introContentEnter .9s cubic-bezier(.16,1,.3,1) both}
+.intro-logo-stage{width:196px;height:190px;display:grid;place-items:center;position:relative;margin-bottom:1px}
+.intro-logo-mark{width:156px;height:156px;animation:logo3dEnter 1.1s cubic-bezier(.16,1,.3,1) both;filter:drop-shadow(0 25px 35px #090719a8)}
+.intro-logo-mark .three-logo-fallback{font-size:90px}
+.intro-logo-orbit{position:absolute;inset:50%;width:184px;height:84px;margin:-42px 0 0 -92px;border:1px solid #ffffff27;border-radius:50%;pointer-events:none}
+.intro-logo-orbit.orbit-a{transform:rotate(-28deg);animation:orbitGlow 6s linear infinite}
+.intro-logo-orbit.orbit-b{width:158px;height:100px;margin:-50px 0 0 -79px;transform:rotate(34deg);border-color:#a996ff3d;animation:orbitGlow 8s linear infinite reverse}
+.intro-wordmark{font:800 25px 'Plus Jakarta Sans',sans-serif;letter-spacing:-1px;margin-top:-3px}
+.intro-kicker{margin-top:26px;color:#c7baff;font-size:9px;font-weight:800;letter-spacing:2.6px}
+.intro-splash h1{margin:18px 0 12px;font:800 clamp(33px,5.5vw,58px)/1.09 'Plus Jakarta Sans',sans-serif;letter-spacing:-2.4px;text-wrap:balance}
+.intro-splash h1 em{font-style:normal;color:#b7a4ff;text-shadow:0 5px 28px #8a6dff35}
+.intro-splash-content>p{max-width:485px;margin:8px auto 0;color:#d0cbe1;font-size:14px;line-height:1.85}
+.intro-continue{margin-top:28px;min-height:52px;padding-inline:23px;border-radius:28px;background:linear-gradient(110deg,#8061ec,#6046c8);box-shadow:0 11px 34px #5f45cf58;color:#fff;font-size:12px}
+.intro-continue:hover{background:linear-gradient(110deg,#9278f1,#6a50d4);transform:translateY(-2px);box-shadow:0 16px 38px #5f45cf72}
+.intro-promise{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:30px;color:#b2abc9;font-size:9px;font-weight:700;letter-spacing:.25px}
+.intro-promise i{width:4px;height:4px;border-radius:50%;background:#9279e6}
+.intro-bottom-note{position:absolute;bottom:22px;left:16px;right:16px;text-align:center;color:#827a9d;font-size:9px;letter-spacing:.5px}
+@keyframes introContentEnter{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes orbitGlow{0%,100%{opacity:.55}50%{opacity:1}}
+@media(max-width:600px){
+ .site-brand-logo{width:35px;height:35px}
+ .footer .site-brand-logo{width:29px;height:29px}
+ .intro-splash{padding:25px 20px 60px}
+ .intro-logo-stage{width:170px;height:164px}
+ .intro-logo-mark{width:135px;height:135px}
+ .intro-logo-mark .three-logo-fallback{font-size:78px}
+ .intro-logo-orbit{width:160px;height:74px;margin:-37px 0 0 -80px}
+ .intro-logo-orbit.orbit-b{width:140px;height:88px;margin:-44px 0 0 -70px}
+ .intro-kicker{font-size:8px;letter-spacing:2px;margin-top:22px}
+ .intro-splash h1{font-size:clamp(31px,9vw,45px);letter-spacing:-1.5px;margin-top:15px}
+ .intro-splash-content>p{font-size:12px;max-width:340px}
+ .intro-promise{gap:8px;font-size:8px}
+ .intro-continue{margin-top:24px}
+}
+@media(prefers-reduced-motion:reduce){.intro-splash-content,.intro-logo-mark,.intro-logo-orbit{animation:none!important}}
+
+/* Short animated brand hook, then a smooth handoff to login. */
+.intro-splash{animation:introBackdropArrive .65s ease-out both}
+.intro-splash.is-leaving{animation:introExit .62s cubic-bezier(.65,0,.35,1) both;pointer-events:none}
+.intro-logo-stage{animation:introLogoStage .9s cubic-bezier(.16,1,.3,1) both}
+.intro-logo-mark{animation:introLogoPop 1.15s cubic-bezier(.16,1,.3,1) both;transform-origin:center}
+.intro-splash .intro-wordmark{opacity:0;animation:introTextReveal .55s .24s cubic-bezier(.16,1,.3,1) both}
+.intro-splash .intro-kicker{opacity:0;animation:introTextReveal .55s .48s cubic-bezier(.16,1,.3,1) both}
+.intro-splash h1{opacity:0;animation:introTextReveal .68s .66s cubic-bezier(.16,1,.3,1) both}
+.intro-splash-content>p{opacity:0;animation:introTextReveal .6s .92s cubic-bezier(.16,1,.3,1) both}
+.intro-continue{opacity:0;animation:introTextReveal .55s 1.16s cubic-bezier(.16,1,.3,1) both}
+.intro-opening-progress{width:min(260px,72vw);display:grid;gap:7px;margin-top:20px;color:#9d94b9;font-size:8px;letter-spacing:.6px;text-transform:uppercase;opacity:0;animation:introTextReveal .5s 1.2s ease both}
+.intro-opening-progress>span{text-align:center}
+.intro-opening-progress i{height:3px;display:block;border-radius:5px;background:#ffffff20;overflow:hidden}
+.intro-opening-progress b{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a48eff,#59c9ff);box-shadow:0 0 12px #9e86ffb0;animation:introProgress 3.42s linear both}
+.intro-promise{opacity:0;animation:introTextReveal .5s 1.38s cubic-bezier(.16,1,.3,1) both}
+.intro-skip{position:absolute;z-index:3;top:25px;right:28px;display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid #ffffff24;border-radius:30px;background:#ffffff0b;color:#cbc4df;font-size:9px;font-weight:700;opacity:0;animation:introTextReveal .45s 1s ease both;transition:background .2s,color .2s}
+.intro-skip:hover{background:#ffffff1a;color:#fff}
+.intro-glow-one{animation:ambientGlow 5.5s ease-in-out infinite alternate}
+.intro-glow-two{animation:ambientGlow 6.5s ease-in-out infinite alternate-reverse}
+.intro-logo-orbit.orbit-a{animation:orbitTurn 8s linear infinite}
+.intro-logo-orbit.orbit-b{animation:orbitTurn 11s linear infinite reverse}
+@keyframes introBackdropArrive{from{opacity:0}to{opacity:1}}
+@keyframes introExit{to{opacity:0;transform:scale(1.025);filter:blur(12px)}}
+@keyframes introTextReveal{from{opacity:0;transform:translateY(17px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes introLogoStage{from{opacity:0;transform:translateY(25px) scale(.78)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes introLogoPop{0%{opacity:0;transform:scale(.48) rotateY(-80deg) rotateZ(-10deg);filter:brightness(1.7) drop-shadow(0 0 0 #9e86ff00)}58%{opacity:1;transform:scale(1.12) rotateY(14deg) rotateZ(4deg);filter:brightness(1.18) drop-shadow(0 20px 35px #9e86ff72)}100%{opacity:1;transform:scale(1) rotateY(0) rotateZ(0);filter:drop-shadow(0 25px 35px #090719a8)}}
+@keyframes introProgress{to{width:100%}}
+@keyframes orbitTurn{to{transform:rotate(332deg)}}
+@keyframes ambientGlow{from{transform:translate3d(-22px,-10px,0) scale(.9);opacity:.7}to{transform:translate3d(30px,24px,0) scale(1.14);opacity:1}}
+@media(max-width:600px){.intro-skip{top:16px;right:16px;padding:8px 10px}.intro-opening-progress{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.intro-splash,.intro-splash.is-leaving,.intro-logo-stage,.intro-logo-mark,.intro-splash .intro-wordmark,.intro-splash .intro-kicker,.intro-splash h1,.intro-splash-content>p,.intro-continue,.intro-opening-progress,.intro-promise,.intro-skip,.intro-glow-one,.intro-glow-two,.intro-logo-orbit{animation:none!important}.intro-opening-progress b{width:100%}}
+
+
+/* Keep the intro mark crisp while it animates in; the 3D motion comes from WebGL. */
+.intro-splash-content{animation:introContentEnter .9s cubic-bezier(.16,1,.3,1) both}
+.intro-logo-mark{filter:none;animation:introLogoPop 1.15s cubic-bezier(.16,1,.3,1) both;transform-origin:center}
+@keyframes introContentEnter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes introLogoPop{0%{opacity:0;transform:scale(.58) rotateY(-48deg) rotateZ(-7deg)}58%{opacity:1;transform:scale(1.08) rotateY(7deg) rotateZ(2deg)}100%{opacity:1;transform:scale(1) rotateY(0) rotateZ(0)}}
